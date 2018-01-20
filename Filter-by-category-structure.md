@@ -72,7 +72,7 @@ Remember that anything between the integer `2` and the next vertical bar `|` is 
 
 The first two rubrics are the academic semesters below the category we specified while the administrative courses will all show up under "Other courses." 
 
-# Ordering
+## Ordering
 
 The category rubrics in the _Filtered course list_ block will follow the order you set in your Course management admin interface, and changing the order there is probably the best way to influence the order within the block. Alternatively you can create create multiple highly specific filters to order the categories independently from the admin order. For instance, if the _Academic > Fall 2017_ category has id `3` and _Academic > Spring 2018_ has id `4`, you could configure your filters as below:
 
