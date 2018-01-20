@@ -115,7 +115,7 @@ Or for a slightly different result we could set the _Category rubric template_ t
 
 Setting a _Course name template_ to include `SHORTNAME` or `IDNUMBER` can also help to disambiguate one course listing from another. This may be especially useful if your "Other courses" rubric is likely to contain several items.
 
-Yet another possibility would be to create more than one block. Dedicate one block to the Acadmic categories and give it a suitable title in the block instance configuration. Then you can dedicate the other block to the Administrative categories.
+Yet another possibility would be to create more than one block. Dedicate one block to the Acadmic categories. After you create it you can go into the block's individual configuration settings to give it a suitable title and to configure it accordingly. Then you can dedicate the other block to the Administrative categories.
 
 ## Exposure
 
