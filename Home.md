@@ -8,7 +8,7 @@ Users enrolled in multiple courses find it increasingly difficult to navigate a 
 
 ## Solutions
 
-The _Filtered course list_ undertakes to address the navigation problem using four organizational principles: grouping, ordering, disambiguation and exposure.  
+The _Filtered course list_ undertakes to address the navigation problem using four organizational principles: grouping, ordering, disambiguation and foregrounding.  
 
 ### Grouping
 
@@ -22,6 +22,6 @@ Once courses are grouped, you will probably also want to order those groups. One
 
 Course full names in Moodle do not need to be unique, and in practice multiple iterations of a given course often have identical full names. Grouping and ordering only partially alleviate this ambiguity. A broad category like "Past" can easily contain multiple identical course names. By allowing an arbitrary number of categories the _Filtered course list_ offers additional options for disambiguation. Beyond that, we provide options to include disambiguating information (such as short name or parent category) in the display text for course links. 
 
-### Exposure
+### Foregrounding
 
 When several course groupings are available it can be helpful to provide emphasis on the most relevant groups by exposing them first. Beyond ordering, there is the question of immediate visibility. In the _Course overview_ block, for instance, the view defaults to the "In progress" panel. The other groupings are readily available, but initially hidden. The _Filtered course list_ allows you to determine which groups are expanded or collapsed by default, and you are not limited just to one. 
