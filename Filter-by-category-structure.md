@@ -2,6 +2,22 @@
 
 A common arrangement at an educational institution is to put courses into Moodle categories named by semester (e.g. Fall 2017). Organizing courses this way offers administrative advantages with regard to permissioning, visibility, course life cycles, etc. If your category structure is already close to the way you'd like to group the courses, then you may want to use one or more `category` filters in your _Filtered course list_ block. 
 
+## Syntax
+
+In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `category` filters have two additional fields: _category id_ and _depth_.
+
+### Category id
+* The plugin expects an integer that corresponds to the desired category's internal id. (If you are on a category page, you can look at the part of the URL that specifies `categoryid=x` to see what that value is.) 
+* Zero `0` is a special case indicating that you wish to include all categories. 
+* After an integer has been found the plugin will ignore the rest of the field. You can take advantage of this to provide clarifying comments (such as the category name).
+
+### Depth
+* The plugin expects an integer indicating the depth at which to descend into child categories. If you choose a depth of `1` then the plugin will find courses only in the immediate category. If you choose `2` the plugin will find courses in the immediate category, but it will also make rubrics for any relevant child categories, etc. 
+* Zero `0` is a special case indicating that you wish to include all descendants. 
+* If you have set the category id to zero `0` then a depth of `1` would include all and only your top-level categories.
+
+**Important:** For the purposes of this filter a course is considered only to be _in_ its immediate parent.
+
 ## Grouping
 
 The simplest way to organize the _Filtered course list_ block by category is to add a line like the following to the main _Filter configuration_ field:
@@ -56,7 +72,7 @@ And let's imagine that our user from above is also enrolled in a student trainin
   > Spring 2018
 ```
 
-A listing like this is likely to cause confusion. There is no indication to the user what the hierarchy is so the overall structure is lost. We can alleviate the problems in various ways. For the moment let's be more specific with our filter. To do so we need to know the internal id for the _Academic_ category. If you are on a category page, you can look at the part of the URL that specifies `categoryid=x` to see what that value is. Let's say we learn that the _Academic_ category has the id `2`:
+A listing like this is likely to cause confusion. There is no indication to the user what the hierarchy is so the overall structure is lost. We can alleviate the problems in various ways. For the moment let's be more specific with our filter. To do so we need to know the internal id for the _Academic_ category. Let's say we learn that the _Academic_ category has the id `2`:
 
 ```
 category | collapsed | 2 (= Academic) | 0 (= all decendants)
