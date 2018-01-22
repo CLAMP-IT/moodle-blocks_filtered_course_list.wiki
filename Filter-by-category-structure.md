@@ -6,15 +6,14 @@ A common arrangement at an educational institution is to put courses into Moodle
 
 In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `category` filters have two additional fields: _category id_ and _depth_.
 
-### Category id
-* The plugin expects an integer that corresponds to the desired category's internal id. (If you are on a category page, you can look at the part of the URL that specifies `categoryid=x` to see what that value is.) 
-* Zero `0` is a special case indicating that you wish to include all categories. 
-* After an integer has been found the plugin will ignore the rest of the field. You can take advantage of this to provide clarifying comments (such as the category name).
-
-### Depth
-* The plugin expects an integer indicating the depth at which to descend into child categories. If you choose a depth of `1` then the plugin will find courses only in the immediate category. If you choose `2` the plugin will find courses in the immediate category, but it will also make rubrics for any relevant child categories, etc. 
-* Zero `0` is a special case indicating that you wish to include all descendants. 
-* If you have set the category id to zero `0` then a depth of `1` would include all and only your top-level categories.
+* Category id
+  * The plugin expects an integer that corresponds to the desired category's internal id. (If you are on a category page, you can look at the part of the URL that specifies `categoryid=x` to see what that value is.) 
+  * Zero `0` is a special case indicating that you wish to include all categories. 
+  * After an integer has been found the plugin will ignore the rest of the field. You can take advantage of this to provide clarifying comments (such as the category name).
+* Depth
+  * The plugin expects an integer indicating the depth at which to descend into child categories. If you choose a depth of `1` then the plugin will find courses only in the immediate category. If you choose `2` the plugin will find courses in the immediate category, but it will also make rubrics for any relevant child categories, etc. 
+  * Zero `0` is a special case indicating that you wish to include all descendants. 
+  * If you have set the category id to zero `0` then a depth of `1` would include all and only your top-level categories.
 
 **Important:** For the purposes of this filter a course is considered only to be _in_ its immediate parent.
 
