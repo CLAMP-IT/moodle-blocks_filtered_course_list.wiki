@@ -9,6 +9,7 @@ At the heart of _Filtered course list_ configuration is a textarea where you can
 * Whitespace at the beginning or end of a value is ignored; you can use whitespace to align multiple filters into neat columns.
 * Lines that do not begin with a known filter type will be ignored; you can take advantage of this to add comments to your filter configuration.
 * Since pipes `|` are used as separators you should generally avoid using them within a value. For instance, if you try to set `Academic | Fall 2020` as the title of a shortname filter the plugin will misinterpret the pipe as a separator. 
+* As an important exception pipes `|` are permissible within the matching string of a `regex` filter.
 
 ## Shared fields
 
