@@ -1,6 +1,6 @@
 # Filter courses by completion status
 
-Organizations who rely on Moodle's course completion status functionality may want to set up filters to group courses by their status. Completion filters will work only if completion tracking has been enabled at the site level and only on courses where completion tracking is enabled. 
+Organizations that rely on Moodle's course completion status functionality may want to set up filters to group courses by their status. Completion filters will work only if completion tracking has been enabled at the site level and only on courses where completion tracking is enabled. 
 
 ## Syntax
 
