@@ -2,6 +2,13 @@
 
 Organizations who rely on Moodle's course completion status functionality may want to set up filters to group courses by their status. Completion filters will work only if completion tracking has been enabled at the site level and only on courses where completion tracking is enabled. 
 
+## Syntax
+
+In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `completion` filters have two additional fields: _title_ and _status_.
+
+* The _title_ determines the display text for the rubric. 
+* A _status_ that begins with the letter `c` will be understood as _complete_. 
+
 ## Grouping
 
 Each completion tracking filter line will correspond to one rubric. Chances are good that you will want to use something like one or both of the following:
