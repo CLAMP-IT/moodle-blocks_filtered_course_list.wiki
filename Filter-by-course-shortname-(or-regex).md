@@ -2,6 +2,17 @@
 
 Many organizations use semantically structured shortnames for their courses. Rather than assigning a random string of characters you might for instance use something like `HIST-101-3_S18` according to the following pattern: `<department>-<course>-<section>_<semester>`. You can leverage this structure for your _Filtered course list_ blocks by using `shortname` or `regex` filters. Filtering by shortname is much more flexible than filtering by category, but it may also require periodic curation. 
 
+## Syntax
+
+In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `shortname` and `regex` filters each have two additional fields.
+
+* A `shortname` filter has fields for _title_ and _match string_.
+  * The _title_ determines the display text for the rubric. 
+  * The _match string_ provides a string against which to match course shortnames
+* A `regex` filter has fields for _title_ and _regex string_.
+  * The _title_ determines the display text for the rubric. 
+  * The _regex string_ provides a regex against which to match course shortnames. Exceptionally, pipes `|` are permitted, but backtics will be ignored.
+
 ## Grouping
 
 A simple `shortname` filter might look like the following:
