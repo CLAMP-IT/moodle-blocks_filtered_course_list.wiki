@@ -1,6 +1,16 @@
 # Filter syntax
 
-At the heart of _Filtered course list_ configuration is a textarea where you can define any number of filters you like. This page describes the syntax you can use inside that textarea.
+At the heart of _Filtered course list_ configuration is a textarea where you can define any number of filters you like. This page describes the syntax you can use inside that textarea. Let's start with some examples of valid filters:
+
+```
+category   | collapsed | 0 (top level)    | 0 (all descendants)
+category   | exp       | 1                | 2 (generations)
+shortname  | exp       | Current courses  | S17
+regex      | col       | Upcoming courses | (Su|F)17$
+completion | c         | Completed...     | complete
+completion | e         | Ongoing          | incomplete
+generic    | expanded
+```
 
 ## General rules
 
