@@ -1,12 +1,12 @@
 It is possible for third-party Moodle plugins to define a filter which FCL can use.
 
-# How to Import an External Filter
+# How to include an external filter
 
 The first step is to find and install a plugin that offers an FCL filter. Then, simply go to the settings page of FCL -- the external filter will appear at the top. Check the box to activate it and click save changes. If you uninstall the plugin that provides the filter, it will become unavailable.
 
 The identifier of the external filter will be shown in the settings label in parenthesis. Use this identifier to reference the external filter from the filter config area. To see what parameters the external filter accepts, you will have to consult either the providing plugin's documentation or the external filter file itself.
 
-# How to Provide a Filter
+# How to provide a filter
 
 As a plugin maintainer, providing a filter is relatively simple. Create a file called `fcl_filter.php` somewhere in your plugin (we recommend the plugin root, but that's not required). This file must define a class `[myfiltername]_fcl_filter`. For an example, see `tests/behat/data/external_filter.php` -- this is the sample filter used by the FCL for its internal Behat tests. Let's take a look at some key lines from that file:
 
@@ -134,4 +134,4 @@ public function get_rubrics() {
 
 In the case of the example filter, we do no actual filtering of the course list. We simply take the list provided by FCL (all courses in which the current user is enrolled), make it into a rubric, and return it.
 
-A real filter will perform some operation on `$courselist`, depending on what that filter is supposed to do. Note also that a single filter may return more than one rubric. Each rubric corresponds to a collapsable section of the block. Refer to the definition of the rubric class in `locallib.php` for details on the arguments passed to the rubric constructor.
+A real filter will most likely perform some operation on `$courselist`, depending on what that filter is supposed to do. Note also that a single filter may return more than one rubric. Each rubric corresponds to a collapsable section of the block. Refer to the definition of the rubric class in `locallib.php` for details on the arguments passed to the rubric constructor.
