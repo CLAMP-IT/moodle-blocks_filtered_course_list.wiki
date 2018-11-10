@@ -1,4 +1,4 @@
-# Filter courses by enrolment method [v3.4.1]
+# Filter courses by enrolment method [v3.4.1+]
 
 Most of the filters offered here return a subset of the courses a user is enrolled in; not so the `enrolment` filter. Some organizations offer courses with `guest` or `self` enrolment. In that case you might want users to see a list of available courses they are not (yet) enrolled in. The `enrolment` filter will display _all_ the courses that have an active instance of one or more designated enrolment methods. We imagine the primary use cases to be `guest` and `self`, since these are the two that are not available to other filters, but the filter will work with any valid enrolment method.
 
