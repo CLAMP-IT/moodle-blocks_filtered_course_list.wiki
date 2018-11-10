@@ -1,4 +1,4 @@
-It is possible for third-party Moodle plugins to define a filter which FCL can use.
+Starting with v3.4.0 it is possible for third-party Moodle plugins to define a filter which FCL can use.
 
 # How to include an external filter
 
