@@ -4,7 +4,7 @@ A starred courses filter returns the courses that a user has starred. Starring c
 
 ## Syntax
 
-In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), a `starred` filters has one additional field: _title_.
+In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), a `starred` filter has one additional field: _title_.
 
 * The _title_ determines the display text for the rubric. 
 
