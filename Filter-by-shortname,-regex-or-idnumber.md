@@ -1,10 +1,10 @@
-# Filter courses based on shortnames
+# Filter courses based on shortnames or idnumbers
 
-Many organizations use semantically structured shortnames for their courses. Rather than assigning a random string of characters you might for instance use something like `HIST-101-3_S18` according to the following pattern: `<department>-<course>-<section>_<semester>`. You can leverage this structure for your _Filtered course list_ blocks by using `shortname` or `regex` filters. Filtering by shortname is much more flexible than filtering by category, but it may also require periodic curation. 
+Many organizations use semantically structured shortnames or idnumbers for their courses. Rather than assigning a random string of characters you might for instance use something like `HIST-101-3_S18` according to the following pattern: `<department>-<course>-<section>_<semester>`. You can leverage this structure for your _Filtered course list_ blocks by using `shortname`, `regex` or `idnumber` filters. Filtering by shortname or idnumber is much more flexible than filtering by category, but it may also require periodic curation. 
 
 ## Syntax
 
-In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `shortname` and `regex` filters each have two additional fields.
+In addition to the first two fields that are common to all filter types (see the [Filter syntax](https://github.com/CLAMP-IT/moodle-blocks_filtered_course_list/wiki/Filter-syntax) page), `shortname`, `regex` and `idnumber` filters each have two additional fields.
 
 * A `shortname` filter has fields for _title_ and _match string_.
   * The _title_ determines the display text for the rubric. 
@@ -12,6 +12,9 @@ In addition to the first two fields that are common to all filter types (see the
 * A `regex` filter has fields for _title_ and _regex string_.
   * The _title_ determines the display text for the rubric. 
   * The _regex string_ provides a regex against which to match course shortnames. Exceptionally, pipes `|` are permitted, but backtics will be ignored.
+* An `idnumber` filter has fields for _title_ and _match string_.
+  * The _title_ determines the display text for the rubric. 
+  * The _match string_ provides a string against which to match course idnumbers
 
 ## Grouping
 
@@ -31,17 +34,17 @@ The third element of this filter string sets the display text for the filter rub
 ```
 
 Here are some nitty-gritty details to bear in mind: 
-* `shortname` matching is insensitive to case. Our filter will match both `S18` and `s18`.
-* `shortname` filters can match any part of the string. Our filter will match `CS18_F10` as well as `HIST-101-1_S18`
+* `shortname` and `idnumber` matching are insensitive to case. Our filter will match both `S18` and `s18`.
+* `shortname` and `idnumber` filters can match any part of the string. Our `S18` filter will match `CS18_F10` as well as `HIST-101-1_S18`
 
-Obviously you will need to know your shortname conventions pretty well in order to use `shortname` filters with confidence. At the same time, we can easily make an improvement over our first attempt by using a filter like the following:
+Obviously you will need to know your shortname or idnumber conventions pretty well in order to use the corresponding filters with confidence. At the same time, we can easily make an improvement over our first attempt by using a filter like the following:
 
 ```
 shortname | expanded | Current courses | _S18
 ```
 
 By adding a little more context to the match string we lower the risk of an unintended match. 
-To increase our confidence further we could turn to a `regex` filter. The term _regex_ is an abbreviation of _regular expressions_ and regex patterns can handle some very sophisticated matching conditions. If you haven't worked with regular expressions before you may find them rather daunting, but even a little regex can go a long way. For instance, just by changing our previous `shortame` filter to a `regex` filter we create a stronger match:
+To increase our confidence further we could turn to a `regex` filter. Note that `regex` filters apply to course shortnames, not to idnumbers. The term _regex_ is an abbreviation of _regular expressions_ and regex patterns can handle some very sophisticated matching conditions. If you haven't worked with regular expressions before you may find them rather daunting, but even a little regex can go a long way. For instance, just by changing our previous `shortame` filter to a `regex` filter we create a stronger match:
 
 ```
 regex | expanded | Current courses | _S18
@@ -93,7 +96,7 @@ Here we'll pick up any shortnames that end in '_F16' or '_S17'.
 
 ## Ordering
 
-Ordering rubrics is quite simple for `shortname` and `regex` filters. Each filter corresponds to a single rubric, so you can simply put the filters in the order in which you'd like them to appear. 
+Ordering rubrics is quite simple for `shortname`, `regex` and `idnumber` filters. Each filter corresponds to a single rubric, so you can simply put the filters in the order in which you'd like them to appear. 
 
 Independent of rubric order, you can also set sorting preferences for the course listings. The default is to sort alphabetically by fullname, but there are other options.
 
@@ -107,7 +110,7 @@ Because each filter corresponds to one rubric, it is easy to use the expansion s
 
 ## A practical, real-life example
 
-We've seen that shortname-based filters are quite flexible, but perhaps it is helpful to close with a practical, real-life example of the filter configuration on a production Moodle.
+We've seen that shortname and idnumber filters are quite flexible, but perhaps it is helpful to close with a practical, real-life example of the filter configuration on a production Moodle.
 
 ```
 regex | exp | Spring 2018 | 2018S$ 
